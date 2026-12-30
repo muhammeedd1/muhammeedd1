@@ -39,10 +39,10 @@ An API that estimates how likely a bank customer is to leave.
 
 A prototype that uses vibration data to suggest which machines to inspect first.
 
-- **Problem:** Turn raw vibration recordings into a list that a technician can review.
-- **My role:** Data preparation and feature extraction. I read the raw bearing recordings, skipped invalid signals and calculated RMS, peak-to-peak, kurtosis and crest factor for each remaining signal.
-- **Result:** A feature table covering 6,644 signals from 11 machines, used by the team's rule-based triage. The prototype runs on recorded data and is not a validated fault detector.
-- **Tech (my part):** Python, NumPy, pandas, SciPy
+- **Problem:** Turn raw vibration recordings into a prioritized list that a technician can review.
+- **My role:** I built the offline Python pipeline: feature extraction (RMS, peak-to-peak, kurtosis, crest factor), healthy baselines per machine and sensor, percentile-based threshold calibration, rule-based triage (NORMAL / OBSERVE / INSPECT) and a SQLite inspection queue. Teammates built the ESP32 simulation and Node-RED dashboard.
+- **Result:** The pipeline processed 6,644 signals from 11 machines. It runs on recorded data and is a prototype, not a validated fault detector.
+- **Tech (my part):** Python, pandas, NumPy, SciPy, SQLite
 
 ---
 
@@ -51,7 +51,7 @@ A prototype that uses vibration data to suggest which machines to inspect first.
 - **Languages:** Python
 - **Machine learning:** scikit-learn, TensorFlow/Keras, Keras Tuner
 - **NLP:** NLTK, TF-IDF
-- **Data:** pandas, NumPy, SciPy, Matplotlib, Seaborn
+- **Data:** pandas, NumPy, SciPy, SQLite, Matplotlib, Seaborn
 - **APIs and deployment:** FastAPI, Pydantic, Docker
 
 ---
