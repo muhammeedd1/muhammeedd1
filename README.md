@@ -35,14 +35,13 @@ An API that estimates how likely a bank customer is to leave.
 - **Result:** **0.866 ROC-AUC and 83.4% accuracy** on 3,000 test customers, against a 79.6% majority-class baseline. For customers who left, precision is 58.4% and recall is 64.5%.
 - **Tech:** Python, TensorFlow/Keras, Keras Tuner, scikit-learn, FastAPI
 
-### [Maintenance Triage Assistant](https://github.com/muhammeedd1/Maintenance-Triage-Assistant) (team prototype)
+### [Maintenance Triage Assistant](https://github.com/muhammeedd1/Maintenance-Triage-Assistant)
 
-A prototype that uses vibration data to suggest which machines to inspect first.
+My Samsung Innovation Campus graduation project: a machine-monitoring prototype that uses vibration data to show technicians which machine to inspect first. I led the work in a team of four.
 
-- **Problem:** Turn raw vibration recordings into a prioritized list that a technician can review.
-- **My role:** I built the offline Python pipeline: feature extraction (RMS, peak-to-peak, kurtosis, crest factor), healthy baselines per machine and sensor, percentile-based threshold calibration, rule-based triage (NORMAL / OBSERVE / INSPECT) and a SQLite inspection queue. Teammates built the ESP32 simulation and Node-RED dashboard.
-- **Result:** The pipeline processed 6,644 signals from 11 machines. It runs on recorded data and is a prototype, not a validated fault detector.
-- **Tech (my part):** Python, pandas, NumPy, SciPy, SQLite
+- **Pipeline:** Extracts vibration features from 6,644 signals across 11 machines, compares them with healthy baselines and classifies each one as NORMAL, OBSERVE or INSPECT.
+- **IoT demo:** A simulated ESP32 replays recorded data over MQTT to a Node-RED dashboard with inspection tickets, acknowledgment and event logs.
+- **Tech:** Python, pandas, NumPy, SciPy, SQLite, MicroPython, ESP32 (Wokwi), MQTT, Node-RED
 
 ---
 
@@ -53,6 +52,7 @@ A prototype that uses vibration data to suggest which machines to inspect first.
 - **NLP:** NLTK, TF-IDF
 - **Data:** pandas, NumPy, SciPy, SQLite, Matplotlib, Seaborn
 - **APIs and deployment:** FastAPI, Pydantic, Docker
+- **IoT:** ESP32 (Wokwi), MicroPython, MQTT, Node-RED
 
 ---
 
